@@ -1,0 +1,598 @@
+<mvc:View
+    controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <Panel>
+            <headerToolbar>
+                <Toolbar>
+                    <Title text="Entity Tiles" />
+                </Toolbar>
+            </headerToolbar>
+            <HBox
+                class="sapUiSmallMargin sapUiSmallMarginBegin"
+                justifyContent="SpaceBetween"
+            >
+                <GenericTile
+                    class="sapUiSmallMarginEnd"
+                    header="customers Records"
+                    press="_loadCustomers"
+                    frameType="OneByHalf"
+                >
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    value="{customer>/customerCount}"
+                                    scale="Records"
+                                    valueColor="Good"
+                                    indicator="Up"
+                                />
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+
+                <GenericTile
+                    class="sapUiSmallMarginEnd"
+                    header="Products"
+                    press="onTilePressproduct"
+                    frameType="OneByHalf"
+                >
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    value="{product>/productcount}"
+                                    scale="Records"
+                                    valueColor="Error"
+                                    indicator="Up"
+                                />
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+
+                <GenericTile
+                    class="sapUiSmallMarginEnd"
+                    header="Employees"
+                    press="onLoadEmployee"
+                    frameType="OneByHalf"
+                >
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    value="{employees>/Employecount}"
+                                    scale="Records"
+                                    valueColor="Error"
+                                    indicator="Up"
+                                />
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+
+                <GenericTile
+                    header="Shippers"
+                    press="onTilePressShipper"
+                    frameType="OneByHalf"
+                >
+                <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    value="{Shippers>/ShippersCount}"
+                                    scale="Records"
+                                    valueColor="Error"
+                                    indicator="Up"
+                                />
+                            </content>
+                        </TileContent>
+                    </tileContent>
+
+                </GenericTile>
+                <GenericTile
+                    header="Orders"
+                    press="onTilePressOrders"
+                    frameType="OneByHalf"
+                >
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    value="{Orders>/OrdersCount}"
+                                    scale="Records"
+                                    valueColor="Error"
+                                    indicator="Up"
+                                />
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+                <GenericTile
+                    header="Categories"
+                    press="onTilePresscategories"
+                    frameType="OneByHalf"
+                />
+            </HBox>
+        </Panel>
+
+        <Panel
+            id="countrypanel"
+            class="sapUiSmallMarginTop"
+            width="100%"
+            height="150px"
+            visible="false"
+        >
+            <headerToolbar>
+                <Toolbar>
+                    <Title text="Filters" />
+                </Toolbar>
+            </headerToolbar>
+            <GenericTile
+                class="sapUiSmallMarginEnd"
+                header="Germany Customers"
+                subheader="{= 'Count: ' + (${customer>/countryCounts/Germany} || 0) }"
+                press=".onFilterCountry"
+                frameType="OneByHalf"
+            >
+                <customData>
+                    <core:CustomData
+                        key="country"
+                        value="Germany"
+                        writeToDom="false"
+                    />
+                </customData>
+            </GenericTile>
+
+            <GenericTile
+                class="sapUiSmallMarginEnd"
+                header="France Customers"
+                subheader="{= 'Count: ' + ${customer>/countryCounts/France} }"
+                press=".onFilterCountry"
+                frameType="OneByHalf"
+            >
+                <customData>
+                    <core:CustomData
+                        key="country"
+                        value="France"
+                        writeToDom="false"
+                    />
+                </customData>
+            </GenericTile>
+
+            <GenericTile
+                class="sapUiSmallMarginEnd"
+                header="Sweden Customers"
+                subheader="{= 'Count: ' + ${customer>/countryCounts/Sweden} }"
+                press=".onFilterCountry"
+                frameType="OneByHalf"
+            >
+                <customData>
+                    <core:CustomData
+                        key="country"
+                        value="Sweden"
+                        writeToDom="false"
+                    />
+                </customData>
+            </GenericTile>
+
+            <GenericTile
+                class="sapUiSmallMarginEnd"
+                header="UK Customers"
+                subheader="{= 'Count: ' + ${customer>/countryCounts/UK} }"
+                press=".onFilterCountry"
+                frameType="OneByHalf"
+            >
+                <customData>
+                    <core:CustomData
+                        key="country"
+                        value="UK"
+                        writeToDom="false"
+                    />
+                </customData>
+            </GenericTile>
+
+            <GenericTile
+                class="sapUiSmallMarginEnd"
+                header="Mexico Customers"
+                subheader="{= 'Count: ' + ${customer>/countryCounts/Mexico} }"
+                press=".onFilterCountry"
+                frameType="OneByHalf"
+            >
+                <customData>
+                    <core:CustomData
+                        key="country"
+                        value="Mexico"
+                        writeToDom="false"
+                    />
+                </customData>
+            </GenericTile>
+        </Panel>
+
+        <Panel
+            id="productpanel"
+            class="sapUiSmallMarginTop"
+            width="100%"
+            height="100px"
+            visible="false"
+        >
+            <headerToolbar>
+                <Toolbar>
+                    <Title text="Filters" />
+                </Toolbar>
+            </headerToolbar>
+            <HBox>
+                <Text
+                    text="country"
+                    class="sapUiSmallMarginEnd"
+                />
+                <MultiComboBox
+                    id="selectedkeyproduct"
+                    items="{product>/Productname}"
+                    selectionChange="onProductSelect"
+                    width="150px"
+                >
+                    <core:Item
+                        key="{product>code}"
+                        text="{product>code}"
+                    />
+                </MultiComboBox>
+
+                <Text
+                    text="Product ID"
+                    class="sapUiSmallMarginEnd sapUiSmallMarginBegin"
+                />
+                <ComboBox
+                    id="selectedkeyproductID"
+                    items="{product>/ProductID}"
+                    selectionChange="onProductSelectId"
+                    width="150px"
+                >
+                    <core:Item
+                        key="{product>code}"
+                        text="{product>code}"
+                    />
+                </ComboBox>
+            </HBox>
+        </Panel>
+
+        <Panel
+            id="Orderspanel"
+            class="sapUiSmallMarginTop"
+            width="100%"
+            height="100px"
+            visible="false"
+        >
+            <HBox
+                class="sapUiResponsiveContentPadding sapUiSmallMarginTop"
+                alignItems="Center"
+            >
+                <Text
+                    text="Order ID"
+                    class="sapUiSmallMarginEnd"
+                />
+
+                <ComboBox
+                    id="OdersIDFilters"
+                    items="{Orders>/OrderID}"
+                    selectionChange="OnPressSelectedOrdersId"
+                    width="200px"
+                >
+                    <core:Item
+                        key="{Orders>code}"
+                        text="{Orders>code}"
+                    />
+                </ComboBox>
+            </HBox>
+        </Panel>
+
+
+
+         <Panel
+            id="Shipperpanel"
+            class="sapUiSmallMarginTop"
+            width="100%"
+            height="100px"
+            visible="false"
+        >
+            <HBox
+                class="sapUiResponsiveContentPadding sapUiSmallMarginTop"
+                alignItems="Center"
+            >
+                <Text
+                    text="Shipper Company Name"
+                    class="sapUiSmallMarginEnd"
+                />
+
+                <ComboBox
+                    id="ShipperFilters"
+                    items="{shipper>/Company Name}"
+                    selectionChange="OnPressSelectedShipper"
+                    width="200px"
+                >
+                    <core:Item
+                        key="{shipper>code}"
+                        text="{shipper>code}"
+                    />
+                </ComboBox>
+            </HBox>
+        </Panel>
+
+
+        <Panel
+         id="Employeespanel"
+            class="sapUiSmallMarginTop"
+            width="100%"
+            height="100px"
+            visible="false">
+
+
+         <HBox class="sapUiResponsiveContentPadding sapUiSmallMarginTop" alignItems="Center">
+    
+    <Text text="Employess" class="sapUiSmallMarginEnd" />
+    
+    <ComboBox 
+        id="EmployesNameFilters"
+        items="{employees>/EmployeeNames}"
+        selectionChange="onLoadEmployeFilter"
+        width="200px"
+    >
+        <core:Item
+    key="{employees>FirstName}"
+    text="{employees>FirstName}"
+/>
+
+    </ComboBox>
+
+</HBox>
+        </Panel>
+
+
+        <Panel
+            class="sapUiSmallMarginTop sapUiResponsiveContentPadding"
+            width="100%"
+            height="300px"
+        >
+            <headerToolbar>
+                <Toolbar>
+                    <Title text="Records" />
+                    <ToolbarSpacer />
+                    <Button
+                        text="Export"
+                        icon="sap-icon://excel-attachment"
+                        press="onExport"
+                        type="Emphasized"
+                    />
+                </Toolbar>
+            </headerToolbar>
+            <Table
+                id="customer"
+                items="{customer>/filteredCustomerData}"
+                visible="false"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Customer ID" />
+                    </Column>
+                    <Column>
+                        <Text text="Company Name" />
+                    </Column>
+                    <Column>
+                        <Text text="City" />
+                    </Column>
+                    <Column>
+                        <Text text="Country" />
+                    </Column>
+                    <Column>
+                        <Text text="Action" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{customer>CustomerID}" />
+                            <Text text="{customer>CompanyName}" />
+                            <Text text="{customer>City}" />
+                            <Text text="{customer>Country}" />
+                            <Button
+                                icon="sap-icon://feeder-arrow"
+                                press="onpressDetails"
+                                type="Transparent"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+            <Table
+                id="product"
+                items="{product>/filterProduct}"
+                visible="false"
+            >
+                <columns>
+                    <Column>
+                        <Text text="ProductID" />
+                    </Column>
+                    <Column>
+                        <Text text="Product Name" />
+                    </Column>
+                    <Column>
+                        <Text text="Quantity Per Unit" />
+                    </Column>
+                    <Column>
+                        <Text text="Action" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{product>ProductID}" />
+                            <Text text="{product>ProductName}" />
+                            <Text text="{product>QuantityPerUnit}" />
+
+                            <Button
+                                icon="sap-icon://feeder-arrow"
+                                press="onpressDetailsproducts"
+                                type="Transparent"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            <!-- //Employee Table -->
+
+            <Table
+                id="Employee"
+                items="{employees>/filterEmployee}"
+                visible="false"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Address" />
+                    </Column>
+                    <Column>
+                        <Text text="City" />
+                    </Column>
+                    <Column>
+                        <Text text="Extension" />
+                    </Column>
+                    <Column>
+                        <Text text="FirstName" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{employees>Address}" />
+                            <Text text="{employees>City}" />
+                            <Text text="{employees>Extension}" />
+                            <Text text="{employees>FirstName}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+
+            <!-- shipper table  -->
+
+             <Table
+                id="shipper"
+                items="{Shippers>/filterShipper}"
+                visible="false"
+            >
+                <columns>
+                    <Column>
+                        <Text text="ShipperID" />
+                    </Column>
+                    <Column>
+                        <Text text="Phone" />
+                    </Column>
+                    <Column>
+                        <Text text="Company Name" />
+                    </Column>
+                   
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{Shippers>ShipperID}" />
+                            <Text text="{Shippers>Phone}" />
+                            <Text text="{Shippers>CompanyName}" />
+                         
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+            <!-- ///Oders Table  -->
+
+            <Table
+                id="Orders"
+                items="{Orders>/Ordersfilter}"
+                visible="false"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Order ID" />
+                    </Column>
+                    <Column>
+                        <Text text="CustomerID " />
+                    </Column>
+                    <Column>
+                        <Text text="EmployeeID" />
+                    </Column>
+                    <Column>
+                        <Text text="Action" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{Orders>OrderID}" />
+                            <Text text="{Orders>CustomerID}" />
+                            <Text text="{Orders>EmployeeID}" />
+
+                            <Button
+                                icon="sap-icon://feeder-arrow"
+                                press="onpressDetailorders"
+                                type="Transparent"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </Panel>
+
+        <Dialog
+            id="customerDialog"
+            title="Customer Details"
+            stretchOnPhone="true"
+        >
+            <VBox
+                class="sapUiSmallMargin"
+                width="350px"
+                height="auto"
+            >
+                <Text
+                    text="Customer ID: {customer>/selectedCustomer/CustomerID}"
+                />
+                <Text
+                    text="Company Name: {customer>/selectedCustomer/CompanyName}"
+                />
+                <Text
+                    text="Contact Name: {customer>/selectedCustomer/ContactName}"
+                />
+                <Text
+                    text="Contact Title: {customer>/selectedCustomer/ContactTitle}"
+                />
+                <Text text="Address: {customer>/selectedCustomer/Address}" />
+                <Text text="City: {customer>/selectedCustomer/City}" />
+                <Text text="Region: {customer>/selectedCustomer/Region}" />
+                <Text
+                    text="Postal Code: {customer>/selectedCustomer/PostCode}"
+                />
+                <Text text="Country: {customer>/selectedCustomer/Country}" />
+                <Text text="Phone: {customer>/selectedCustomer/Phone}" />
+            </VBox>
+
+            <endButton>
+                <Button
+                    text="Close"
+                    press="onCloseDialog"
+                />
+            </endButton>
+        </Dialog>
+    </Page>
+</mvc:View>

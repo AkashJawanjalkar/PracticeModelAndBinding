@@ -1,0 +1,29 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="productDialog"
+        title="Product Details"
+        stretchOnPhone="true">
+
+        <VBox class="sapUiSmallMargin" width ="350px" height="350px">
+
+            <Text text="Product ID: {product>/selectedProduct/ProductID}"/>
+            <Text text="Product Name: {product>/selectedProduct/ProductName}"/>
+            <Text text="Quantity Per Unit: {product>/selectedProduct/QuantityPerUnit}"/>
+            <Text text="Unit Price: {product>/selectedProduct/UnitPrice}"/>
+            <Text text="Units In Stock: {product>/selectedProduct/UnitsInStock}"/>
+            <Text text="Units On Order: {product>/selectedProduct/UnitsOnOrder}"/>
+            <Text text="Reorder Level: {product>/selectedProduct/ReorderLevel}"/>
+            <Text text="Discontinued: {product>/selectedProduct/Discontinued}"/>
+
+        </VBox>
+
+        <endButton>
+            <Button text="Close" press="onCloseProductDialog" />
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>
